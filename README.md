@@ -60,7 +60,7 @@ The Boolean model in Information Retrieval (IR) is a fundamental model used for 
     def print_all_terms(self):
         print("All terms in the documents:")
         print(list(self.index.keys()))
-  # this
+
     def boolean_search(self, query):
         parts = query.lower().split()
         
