@@ -1,6 +1,6 @@
-### EX5 Information Retrieval Using Boolean Model in Python
-### DATE: 
+### EX5 Information Retrieval Using Boolean Model in Python 
 ### AIM: To implement Information Retrieval Using Boolean Model in Python.
+
 ### Description:
 <div align = "justify">
 The Boolean model in Information Retrieval (IR) is a fundamental model used for searching and retrieving information from a collection of documents. It operates on the principles of set theory and logic, where documents are represented as sets of terms or words, and queries are expressed as Boolean expressions using logical operators such as AND, OR, and NOT.
@@ -60,9 +60,39 @@ The Boolean model in Information Retrieval (IR) is a fundamental model used for 
     def print_all_terms(self):
         print("All terms in the documents:")
         print(list(self.index.keys()))
-
+  # this
     def boolean_search(self, query):
-        # TYPE YOUR CODE HERE
+        parts = query.lower().split()
+        
+        # Handle cases with less than 3 parts (e.g., "python", "not python")
+        if len(parts) == 1:
+            # Single term query
+            return self.index.get(parts[0], set())
+        
+        if len(parts) == 2 and parts[0] == 'not':
+            # 'not term' query
+            term = parts[1]
+            term_docs = self.index.get(term, set())
+            return self.all_doc_ids - term_docs
+
+        # Assuming query format: "term1 operator term2"
+        if len(parts) != 3:
+            return "Invalid query format. Use 'term1 operator term2' (e.g., 'python and information')."
+
+        term1, operator, term2 = parts[0], parts[1], parts[2]
+        
+        result_set1 = self.index.get(term1, set())
+        result_set2 = self.index.get(term2, set())
+        
+        if operator == 'and':
+            return result_set1.intersection(result_set2)
+        elif operator == 'or':
+            return result_set1.union(result_set2)
+        elif operator == 'not':
+            # This implements "term1 AND NOT term2" logic
+            return result_set1.difference(result_set2)
+        else:
+            return "Unsupported operator. Use 'and', 'or', or 'not'."
 
 if __name__ == "__main__":
     indexer = BooleanRetrieval()
@@ -89,5 +119,9 @@ if __name__ == "__main__":
 
 
 ### Output:
+<img width="1037" height="415" alt="image" src="https://github.com/user-attachments/assets/e15868e5-af1a-499a-8f55-794a05e834c9" />
+<img width="678" height="42" alt="image" src="https://github.com/user-attachments/assets/cb635958-74cd-437f-8191-0d75d5dca912" />
+<img width="782" height="33" alt="image" src="https://github.com/user-attachments/assets/879ef897-0fd1-4ee8-94ad-26696a3e38d8" />
 
 ### Result:
+Thus, the python program to implement Information Retrieval Using Boolean Model is executed successfully.
